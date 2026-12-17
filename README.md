@@ -349,3 +349,27 @@ VALUES (@user_id, @email, @password_hash, NOW(), NOW());
 
 INSERT INTO profiles (id, full_name, role, created_at, updated_at)
 VALUES (@user_id, @full_name, @role, NOW(), NOW());
+
+## How to change domain
+
+navigate to /var/www/Glorious-Transfer/scripts
+open ssl-setup.sh file
+change the domain
+   DOMAIN="fierryranger.me"
+check old domain references
+
+root@server:/var/www/Glorious-Transfer# curl -4 ifconfig.me
+159.223.56.240root@server:/var/www/Glorious-Transfer#
+root@server:/var/www/Glorious-Transfer# grep -Rni "fierryranger.me" \
+  --exclude-dir=.git \
+  --exclude-dir=node_modules \
+  --exclude-dir=vendor \
+  .
+./.env:7:NEXTAUTH_URL="https://fierryranger.me"
+./.env:16:NEXT_PUBLIC_API=https://fierryranger.me
+./scripts/ssl-setup.sh:6:#DOMAIN="fierryranger.me"
+./nginx.conf:25:        server_name fierryranger.me www.fierryranger.me;
+./nginx.conf:31:        server_name fierryranger.me www.fierryranger.me;
+./nginx.conf:33:        ssl_certificate /etc/letsencrypt/live/fierryranger.me/fullchain.pem;
+./nginx.conf:34:        ssl_certificate_key /etc/letsencrypt/live/fierryranger.me/privkey.pem;
+root@server:/var/www/Glorious-Transfer#

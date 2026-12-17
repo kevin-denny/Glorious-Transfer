@@ -3,7 +3,8 @@
 echo "=== SSL Certificate Setup ==="
 
 #DOMAIN="app.shemsilvatech.com"
-DOMAIN="fierryranger.me"
+#DOMAIN="fierryranger.me"
+DOMAIN="glorious.onestopprojects.com"
 echo "Setting up SSL for domain: $DOMAIN"
 
 read -p "Do you want to use Let's Encrypt SSL (free) or create self-signed certificate? (letsencrypt/self-signed): " ssl_type
